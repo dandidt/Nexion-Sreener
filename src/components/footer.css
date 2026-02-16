@@ -1,0 +1,113 @@
+
+/* Footer */
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  border-top: 1px solid var(--bg-45);
+  height: 30px;
+  padding: 0 20px;
+}
+
+.wrapper-price {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.row-price {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.row-price svg {
+  height: 10px;
+  width: 10px;
+  fill: var(--gray);
+}
+
+.price-realtime {
+  font-size: var(--sz-10);
+}
+
+.row-network {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.latency {
+  font-size: var(--sz-10);
+}
+
+.row-connect {
+  display: flex;
+  align-items: center;
+  padding: 3px 10px;
+  gap: 6px;
+  border-radius: 4px;
+}
+
+.circle-connect {
+  height: 6px;
+  width: 6px;
+  border-radius: 50%;
+}
+
+.text-connect {
+  font-size: var(--sz-10);
+}
+
+.latency.gray {
+  color: var(--gray);
+}
+.latency.green {
+  color: var(--green);
+}
+.latency.yellow {
+  color: var(--yellow);
+}
+.latency.red {
+  color: var(--red);
+}
+
+.row-connect.bg-gray {
+  background: var(--color-baground-gray);
+}
+.row-connect.bg-green {
+  background: var(--color-baground-green);
+}
+.row-connect.bg-yellow {
+  background: var(--color-baground-yellow);
+}
+.row-connect.bg-red {
+  background: var(--color-baground-red);
+}
+
+.text-connect.gray {
+  color: var(--gray);
+}
+.text-connect.green {
+  color: var(--green);
+}
+.text-connect.yellow {
+  color: var(--yellow);
+}
+.text-connect.red {
+  color: var(--red);
+}
+
+.circle-connect.gray {
+  background: var(--gray);
+}
+.circle-connect.green {
+  background: var(--green);
+}
+.circle-connect.yellow {
+  background: var(--yellow);
+}
+.circle-connect.red {
+  background: var(--red);
+}

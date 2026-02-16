@@ -1,0 +1,213 @@
+/* Main */
+.main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow: hidden;
+  gap: 10px;
+  min-height: 0;
+  flex: 1;
+  padding: 10px 0;
+  margin: 0 30px;
+}
+
+.wrapper-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.column-left,
+.column-right {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.box-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 14px;
+  height: 35px;
+  width: 100%;
+  min-width: 250px;
+  max-width: 450px;
+
+  background: rgb(255 255 255 / 0.06);
+  border-radius: 8px;
+  position: relative;
+}
+
+.box-search::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 1px 0 0 rgb(255 255 255 / 0.06);
+  pointer-events: none;
+}
+
+.box-search svg {
+  width: 16px;
+  height: 16px;
+  fill: var(--gray);
+  flex-shrink: 0;
+}
+
+.box-search input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  font-size: var(--sz-12);
+  color: var(--gray);
+}
+
+.box-search input::placeholder {
+  color: var(--gray);
+}
+
+.box-search .slash {
+  font-size: var(--sz-12);
+  color: var(--gray);
+  opacity: 0.6;
+  user-select: none;
+}
+
+.btn-filter {
+  padding: 10px 15px;
+}
+
+.btn-filter-svg {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 35px;
+  width: 35px;
+}
+
+.btn-filter-svg svg {
+  height: 20px;
+  width: 20px;
+  fill: var(--gray);
+}
+
+.btn-filter-svg.active svg {
+  fill: var(--white);
+}
+
+/* .on-filter::before {
+  border: 1px solid var(--gray-primary);
+  border-radius: inherit;
+  pointer-events: none;
+  position: absolute;
+  content: "";
+  inset: 0;
+} */
+
+.tips-filter {
+  position: absolute;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  top: -3px;
+  right: -3px;
+  height: 18px;
+  width: 18px;
+  border-radius: 50%;
+  background: var(--white);
+}
+
+.tips-filter p {
+  font-size: var(--sz-10);
+  color: var(--bg-35);
+}
+
+/* Tabel */
+.wrapper-table {
+  width: 100%;
+  min-height: 0;
+  flex: 1;
+  overflow: auto;
+}
+
+.crypto-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+/* Row Header */
+.crypto-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--bg-15);
+  font-weight: 600;
+  font-size: 12px;
+  padding: 12px 16px;
+  text-align: left;
+  border-bottom: 1px solid var(--bg-35);
+  border-right: 1px solid var(--bg-25);
+  white-space: nowrap;
+}
+
+/* Move Column */
+.crypto-table thead th.drop-indicator {
+  border-left: 1px solid var(--green) !important;
+  background-color: rgb(27, 41, 32) !important;
+}
+
+.drag-handle {
+  cursor: grab;
+  transition: transform 0.1s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+}
+
+.drag-handle:active,
+.drag-handle.dragging {
+  cursor: grabbing;
+  transform: scale(1.1);
+}
+
+/* Column Header */
+.crypto-table td:first-child,
+.crypto-table th:first-child {
+  position: sticky;
+  left: 0;
+  background: var(--bg-15);
+  z-index: 5;
+  min-width: 200px;
+  border-right: 1px solid var(--bg-35);
+}
+
+.crypto-table th:first-child {
+  z-index: 15;
+}
+
+/* Column */
+.crypto-table td {
+  padding: 8px 16px;
+  font-size: 13px;
+  white-space: nowrap;
+  min-width: 120px;
+  border-bottom: 1px solid var(--bg-25);
+  border-right: 1px solid var(--bg-25);
+  cursor: pointer;
+  pointer-events: none;
+}
+
+.crypto-table th:hover,
+.crypto-table td:hover {
+  background: var(--bg-20);
+}
+
+.crypto-table tr:hover td {
+  background: var(--bg-20);
+}

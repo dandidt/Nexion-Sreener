@@ -1,0 +1,26 @@
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 20px;
+  width: 100%;
+  background: var(--bg-20);
+  border-bottom: 1px solid var(--bg-38);
+}
+
+.navbar img {
+  height: 25px;
+  width: 25px;
+}
+
+.title-logo {
+  font-size: var(--sz-16);
+  font-weight: var(--wg-700);
+}
+
+.wrapper-logo,
+.wrapper-source-data {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}

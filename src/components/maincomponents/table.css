@@ -1,0 +1,253 @@
+
+/* Tabel */
+.wrapper-table {
+  width: 100%;
+  min-height: 0;
+  flex: 1;
+  overflow: hidden;
+}
+
+.table-header-cell {
+  /* Copy semua style dari th kamu */
+  position: sticky;
+  top: 0;
+  background: var(--background);
+  z-index: 10;
+  font-weight: 600;
+}
+
+.table-cell {
+  /* Copy semua style dari td kamu */
+  padding: 8px 12px;
+  vertical-align: middle;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.crypto-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+/* Row Header */
+.crypto-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--bg-15);
+  font-weight: 600;
+  font-size: 12px;
+  padding: 12px 16px;
+  text-align: left;
+  border-bottom: 1px solid var(--bg-35);
+  border-right: 1px solid var(--bg-25);
+  white-space: nowrap;
+}
+
+/* Move Column */
+.crypto-table thead th.drop-indicator {
+  border-left: 1px solid var(--green) !important;
+  background-color: rgb(27, 41, 32) !important;
+}
+
+.drag-handle {
+  cursor: grab;
+  transition: transform 0.1s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+}
+
+.drag-handle:active,
+.drag-handle.dragging {
+  cursor: grabbing;
+  transform: scale(1.1);
+}
+
+/* Column Header */
+.crypto-table td:first-child,
+.crypto-table th:first-child {
+  position: sticky;
+  left: 0;
+  background: var(--bg-15);
+  z-index: 5;
+  min-width: 200px;
+  border-right: 1px solid var(--bg-35);
+}
+
+.crypto-table th:first-child {
+  z-index: 15;
+}
+
+/* Column */
+.crypto-table td {
+  padding: 8px 16px;
+  font-size: 13px;
+  white-space: nowrap;
+  min-width: 120px;
+  border-bottom: 1px solid var(--bg-25);
+  border-right: 1px solid var(--bg-25);
+  cursor: pointer;
+  pointer-events: none;
+}
+
+.crypto-table th:hover,
+.crypto-table td:hover {
+  background: var(--bg-20);
+}
+
+.crypto-table tr:hover td {
+  background: var(--bg-20);
+}
+
+/* === FILTER ICON STATES === */
+.arrow-filter {
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.arrow-filter .arrow-up,
+.arrow-filter .arrow-down {
+  fill: var(--gray);
+  transition: fill 0.2s;
+}
+
+.arrow-filter.sort-asc .arrow-up {
+  fill: #fff;
+}
+
+.arrow-filter.sort-desc .arrow-down {
+  fill: #fff;
+}
+
+.arrow-filter.sort-asc .arrow-down,
+.arrow-filter.sort-desc .arrow-up {
+  fill: var(--gray);
+}
+
+/* ===== Chrome / Edge / Safari ===== */
+.wrapper-table::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.wrapper-table::-webkit-scrollbar-track {
+  background: var(--bg-20);
+  border-radius: 4px;
+}
+
+.wrapper-table::-webkit-scrollbar-thumb {
+  background: var(--bg-35);
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.wrapper-table::-webkit-scrollbar-thumb:hover {
+  background-color: var(--bg-45);
+}
+
+.wrapper-table::-webkit-scrollbar-corner {
+  background: var(--color-baground-green);
+}
+
+/* Tooltip Header */
+.th-wrapper {
+  position: relative;
+}
+
+.th-label:hover + .th-tooltip {
+  opacity: 1;
+}
+
+.th-tooltip {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translate(-50%, 8px);
+
+  background: var(--bg-25);
+  color: var(--white);
+  border: 1px solid var(--bg-45);
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: var(--sz-10);
+  white-space: nowrap;
+
+  opacity: 0;
+  pointer-events: none;
+  z-index: 999;
+}
+
+/* Content Tabel */
+.coin-cell {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.coin-cell span {
+  font-size: var(--sz-14);
+  font-weight: var(--wg-500);
+}
+
+.icon-pairs {
+  height: 25px;
+  width: 25px;
+  border-radius: 50%;
+}
+
+.icon-pairs-retrun  {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-35);
+  height: 25px;
+  width: 25px;
+  border-radius: 50%;
+}
+
+.named-icon-pairs-retrun {
+  font-size: var(--sz-12);
+  font-weight: var(--wg-700);
+  color: var(--gray);
+}
+
+
+
+.table-load-row td {
+  padding: 20px;
+  text-align: center;
+  background: var(--bg-15);
+  border-bottom: 1px solid var(--bg-25);
+}
+
+.table-loader {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--gray);
+  font-size: 12px;
+  letter-spacing: 0.02em;
+}
+
+.table-loader::after {
+  content: "";
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2px solid var(--bg-45);
+  border-top-color: var(--gray);
+  animation: table-spin 0.8s linear infinite;
+}
+
+.table-loader-placeholder {
+  height: 20px;
+}
+
+@keyframes table-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

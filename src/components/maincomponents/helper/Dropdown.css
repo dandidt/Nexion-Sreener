@@ -1,0 +1,186 @@
+/* Dropdown Global*/
+/* ─── Wrapper ─── */
+.dropdown-wrapper {
+  position: relative;
+  width: 100%;
+  z-index: 50;
+}
+
+.dropdown-wrapper.open-state {
+  z-index: 1000;
+}
+
+/* ─── Trigger Button ─── */
+.dropdown-trigger {
+  width: 100%;
+  padding: 8px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--bg-15);
+  border: 1px solid var(--bg-35);
+  border-radius: 8px;
+  cursor: pointer;
+  user-select: none;
+  transition: border-color 0.2s ease, background 0.2s ease;
+  z-index: 50;
+}
+
+.dropdown-trigger:hover {
+  border-color: var(--bg-35);
+  background: var(--bg-25);
+}
+
+.dropdown-trigger.open {
+  border-color: var(--bg-55);
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+  background: var(--bg-35);
+}
+
+.trigger-text {
+  font-size: 13px;
+  font-weight: 500;
+  color: #c8cad4;
+  font-family: 'JetBrains Mono', monospace;
+  letter-spacing: 0.3px;
+}
+
+/* ─── SVG Chevron ─── */
+.chevron-svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.chevron-svg path {
+  stroke: #5a5f75;
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: stroke 0.2s ease;
+}
+
+.dropdown-trigger:hover .chevron-svg path {
+  stroke: #8a90a8;
+}
+
+.dropdown-trigger.open .chevron-svg {
+  transform: rotate(180deg);
+}
+
+.dropdown-trigger.open .chevron-svg path {
+  stroke: var(--gray);
+}
+
+/* ─── Dropdown Panel ─── */
+.dropdown-panel {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background: var(--bg-20);
+  border: 1px solid var(--bg-55);
+  border-top: none;
+  border-bottom-left-radius: 8px;
+  border-bottom-right-radius: 8px;
+  overflow: hidden;
+  max-height: 0;
+  opacity: 0;
+  transition: max-height 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+              opacity 0.2s ease;
+  z-index: 100;
+}
+
+.dropdown-panel.open {
+  max-height: 360px;
+  opacity: 1;
+}
+
+.panel-inner {
+  padding: 6px 0;
+  overflow-y: auto;
+  max-height: 340px;
+}
+
+/* custom scrollbar */
+.panel-inner::-webkit-scrollbar {
+  width: 5px;
+}
+.panel-inner::-webkit-scrollbar-track {
+  background: transparent;
+}
+.panel-inner::-webkit-scrollbar-thumb {
+  background: #2a2d3a;
+  border-radius: 3px;
+}
+.panel-inner::-webkit-scrollbar-thumb:hover {
+  background: #3e4258;
+}
+
+/* ─── Group Title ─── */
+.group-title {
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--white);
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  padding: 10px 14px 4px 14px;
+  font-family: 'Inter', sans-serif;
+}
+
+.group-title:first-child {
+  padding-top: 4px;
+}
+
+/* ─── Divider between groups ─── */
+.group-divider {
+  height: 1px;
+  background: var(--bg-45);
+  margin: 6px 10px;
+}
+
+/* ─── Option Item ─── */
+.option-item {
+  position: relative;
+  padding: 7px 14px;
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--gray);
+  font-family: 'JetBrains Mono', monospace;
+  letter-spacing: 0.2px;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+  white-space: nowrap;
+}
+
+.option-item::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: transparent;
+  transition: background 0.2s ease;
+}
+
+.option-item:hover {
+  background: var(--bg-35);
+  color: var(--white);
+}
+
+.option-item:hover::before {
+  background: var(--white);
+}
+
+.option-item.active {
+  background: var(--bg-35);
+  color: var(--white);
+}
+
+.option-item.active::before {
+  background: var(--white);
+}
